@@ -1,25 +1,22 @@
-<p align="center"> <img alt="Space Station 14" width="1500" height="843" src="https://github.com/ProjectOmu/OmuStation/blob/master/Resources/Textures/Logo/logo.png" /></p>
+<p align="center"> <img alt="RavenStation" width="440" height="200" src="Resources/Textures/Logo/logo.png" /></p>
 
-This is a fork from [Goob Station](https://github.com/Goob-Station/Goob-Station), a primary fork from [Space Station 14](https://github.com/space-wizards/space-station-14). To prevent people forking [Robust Toolbox](https://github.com/space-wizards/RobustToolbox), a "content" pack is loaded by the client and server. This content pack contains everything needed to play the game on one specific server this is the content pack for Omu Station.
+RavenStation is a Space Station 14 server based on [Omu Station](https://github.com/ProjectOmu/OmuStation), which is itself a fork of [Goob Station](https://github.com/Goob-Station/Goob-Station), in turn a fork of [Space Wizards](https://github.com/space-wizards/space-station-14)' upstream codebase. To prevent people forking [Robust Toolbox](https://github.com/space-wizards/RobustToolbox), a "content" pack is loaded by the client and server. This content pack contains everything needed to play the game on one specific server. This is the content pack for RavenStation.
 
-Omu Station strives to be a fork focused on more roleplay-centric gameplay while still focusing on community. We intend to take more mechanics from other forks and build a place where everyone can enjoy and play a unique shift every round.
+RavenStation aims to be a content-rich, roleplay-leaning server built on Omu's curated multi-fork foundation, with selective additions and pruning to match Raven's own design vision. Some own changes are to be expected in the future.
 
-If you want to host or create content for SS14, go to the [Space Station 14 repository](https://github.com/space-wizards/space-station-14) as it contains both RobustToolbox and the content pack for development of new content packs and is the base for your fork.
+## Lineage
+
+- **Upstream code**: Omu Station (AGPL-3.0-or-later) → Goob Station (AGPL-3.0-or-later) → Wizard's Den (MIT).
+- **Project license**: AGPL-3.0-or-later (see [Licensing](#licensing)).
+
+Imports from other projects live under namespaced folders so their origin stays visible. Inherited from Omu/Goob you will find namespaces such as `_Goobstation/`, `_Omu/`, `_DV/`, `_EinsteinEngines/`, `_Funkystation/`, `_Gardenstation/`, `_Shitmed/`, and others — each preserves the chain of provenance of features cherry-picked from those forks.
+
+- `_Ravenstation/` — RavenStation's own additions and overrides live here.
+- Upstream-shipped namespaces (`_Omu/`, `_Goobstation/`, `_DV/`, etc.) — left in place so upstream syncs from Omu/Goob can merge cleanly.
 
 ## Links
 
-[Omu Station Discord Server](https://discord.gg/omustation) | [Omu Station Wiki](https://wiki.projectomu.org/) | [Omu Station Forums](https://forums.projectomu.org) | [Omu Station Patreon](www.patreon.com/cw/OMUStation) | Omu Station Docs (Soon™)
-
-## Documentation/Wiki
-
-The Goob Station [docs site](https://docs.goobstation.com/) has documentation on GS14's content, engine, game design, and more. It also has lots of resources for new contributors to the project; this website is great for use, and because we are so closely related to Goob Station, we suggest checking them out! They are our upstream and we pull most changes from them.
-
-## Contributing
-
-We are happy to accept contributions from anybody. Get in [Discord Server](https://discord.gg/J5uqYJsrAb) if you want to help. Feel free to check the [list of issues](https://github.com/ProjectOmu/OmuStation/issues) that need to be done and anybody can pick them up. Don't be afraid to ask for help either!
-While following the [Space Station 14 contribution guidelines](https://docs.spacestation14.com/en/general-development/codebase-info/pull-request-guidelines.html) is not mandatory for Omu Station, we recommend reviewing them for best practices.
-
-We are not currently accepting translations of the game on our main repository. If you would like to translate the game into another language consider creating a fork or contributing to a fork.
+<!-- Work in progress... -->
 
 ## AI-generated contributions disclaimer
 This project does not accept low-effort or wholesale AI-generated contributions. Examples include, but are not limited to:
@@ -32,16 +29,40 @@ Exceptions to this are simple tools like Rider's single-line completion feature.
 
 ## Building
 
-1. Clone this repo.
-2. Run `RUN_THIS.py` to init submodules and download the engine.
-3. Compile the solution.
+1. Clone this repo:
+   ```shell
+   git clone https://github.com/TheRecx/RavenStation.git
+   ```
+2. Initialise submodules and download the engine:
+   ```shell
+   cd RavenStation
+   python RUN_THIS.py
+   ```
+3. Build the server:
+   ```shell
+   dotnet build
+   ```
 
-[More detailed instructions on building the project.](https://docs.goobstation.com/en/general-development/setup.html)
+See the [Space Station 14 setup guide](https://docs.spacestation14.com/en/general-development/setup.html) for more detailed instructions.
 
-## License
+## Contributing
 
-All code in this codebase is released under the AGPL-3.0-or-later license. Each file includes REUSE Specification headers or separate .license files that specify a dual license option. This dual licensing is provided to simplify the process for projects that are not using AGPL, allowing them to adopt the relevant portions of the code under an alternative license. You can review the complete texts of these licenses in the LICENSES/ directory.
+RavenStation is a personal fork. Issues and PRs are welcome but priorities are set by the maintainer.
 
-Most media assets are licensed under [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) unless stated otherwise. Assets have their license and the copyright in the metadata file. [Example](https://github.com/space-wizards/space-station-14/blob/master/Resources/Textures/Objects/Tools/crowbar.rsi/meta.json).
+When contributing code:
 
-Note that some assets are licensed under the non-commercial [CC-BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) or similar non-commercial licenses and will need to be removed if you wish to use this project commercially.
+- New files should carry an `SPDX-License-Identifier: AGPL-3.0-or-later` header and an SPDX copyright line.
+- Files copied from other AGPL forks must keep their existing SPDX headers verbatim — do not strip authorship.
+- Files copied from Wizard's Den (MIT) keep their original headers; they remain individually MIT-licensable inside this AGPL project.
+
+## Licensing
+
+Code in this repository is licensed **AGPL-3.0-or-later** as the project-wide license. The full license text is in [LICENSES/AGPL-3.0-or-later.txt](LICENSES/AGPL-3.0-or-later.txt).
+
+Individual files retain whatever license is declared in their SPDX header. Files inherited from Wizard's Den are MIT-licensed; the combined project is distributed under the AGPL because it includes AGPL components.
+
+Per AGPL §13: if you run a modified version of this software on a network server, you must offer source to users who interact with it. The canonical source repository is at <https://github.com/TheRecx/RavenStation>.
+
+Most media assets are licensed under [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) unless stated otherwise in the asset's `meta.json` or accompanying `.license` file. Some assets are non-commercial ([CC-BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) or similar) and would need to be removed for commercial use.
+
+If you find your work misattributed or another's work misattributed, please open an issue.
